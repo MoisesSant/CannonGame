@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhr0kkai8lfhk"]
 
-[ext_resource type="Script" uid="uid://b5pqrtapwub7l" path="res://Player/Cannon.cs" id="1_jomga"]
-[ext_resource type="PackedScene" uid="uid://ba40a4woap4kf" path="res://Player/bullet.tscn" id="2_is3t3"]
+[ext_resource type="Script" uid="uid://b5pqrtapwub7l" path="res://Player/Scripts/Cannon.cs" id="1_jomga"]
+[ext_resource type="PackedScene" uid="uid://ba40a4woap4kf" path="res://Player/Weapons/bullet.tscn" id="2_is3t3"]
 
 [node name="Cannon" type="Node2D" unique_id=1166233000 node_paths=PackedStringArray("ShootPos")]
 script = ExtResource("1_jomga")
@@ -10,4 +10,4 @@ ShootPos = NodePath("ShootPos")
 CooldownTime = 0.5
 
 [node name="ShootPos" type="Marker2D" parent="." unique_id=1516167586]
-position = Vector2(0, -8)
+position = Vector2(0, -1)

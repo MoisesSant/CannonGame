@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ci7uefi1k53bf"
-path="res://.godot/imported/Tank002.png-4a8f9faf9556196ef605662a4090e85d.ctex"
+uid="uid://byogy7agla864"
+path="res://.godot/imported/Common Card (STD).svg-5e0cee802711c7f1bbda936aec0916ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Player/Tank002.png"
-dest_files=["res://.godot/imported/Tank002.png-4a8f9faf9556196ef605662a4090e85d.ctex"]
+source_file="res://Assets/Cards/PlaceHolder/Common Card (STD).svg"
+dest_files=["res://.godot/imported/Common Card (STD).svg-5e0cee802711c7f1bbda936aec0916ad.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=4.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

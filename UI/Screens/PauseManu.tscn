@@ -38,13 +38,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 90
 theme_override_constants/margin_right = 200
 theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Margin" unique_id=1548449851]
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 90
+theme_override_constants/separation = 60
 
 [node name="Label" type="Label" parent="Margin/VBoxContainer" unique_id=1625595649]
 layout_mode = 2

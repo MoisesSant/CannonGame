@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://jlmpmj1cfi07"]
 
 [ext_resource type="Script" uid="uid://626ag3b6hcfa" path="res://Main/ScreenManager.cs" id="1_c8w0m"]
-[ext_resource type="PackedScene" uid="uid://cykiqkk722pgd" path="res://Player/Player.tscn" id="2_1js7q"]
 [ext_resource type="Script" uid="uid://u00gmbugau0l" path="res://Scripts/Components/WaveComponent.cs" id="2_2w1kt"]
 [ext_resource type="Script" uid="uid://dflljwlgahkm" path="res://Main/Global.cs" id="2_ansgg"]
 [ext_resource type="PackedScene" uid="uid://qn0gn840f544" path="res://Enemy/Enemy.tscn" id="2_l80to"]
 [ext_resource type="PackedScene" uid="uid://cqvq51hc27wnd" path="res://UI/Screens/DeathScreen.tscn" id="3_l80to"]
 [ext_resource type="PackedScene" uid="uid://npi0aefidbwp" path="res://UI/Screens/PauseManu.tscn" id="5_ansgg"]
+[ext_resource type="PackedScene" uid="uid://cykiqkk722pgd" path="res://Player/Characters/Player.tscn" id="5_ckg3m"]
 [ext_resource type="Theme" uid="uid://dl0u06864w2rb" path="res://UI/Themes/HealthBarTheme.tres" id="6_ckg3m"]
 [ext_resource type="Texture2D" uid="uid://ba1bnvs4gxpm4" path="res://Assets/World/Ground_Test.png" id="8_1qjd6"]
 
@@ -35,10 +35,9 @@ Wave = NodePath("../WaveComponent")
 Modulate = NodePath("../World/Filter")
 LevelNumText = NodePath("../World/Player/PlayerScreen/HUD/MarginContainer/VBoxContainer/HSeparator/HBoxContainer/Number")
 
-[node name="WaveComponent" type="Node" parent="." unique_id=1835138914 node_paths=PackedStringArray("Global", "Player", "SpawnPoints")]
+[node name="WaveComponent" type="Node" parent="." unique_id=1835138914 node_paths=PackedStringArray("Global", "SpawnPoints")]
 script = ExtResource("2_2w1kt")
 Global = NodePath("../Global")
-Player = NodePath("../World/Player")
 EnemyScene = ExtResource("2_l80to")
 SpawnPoints = [NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint1"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint2"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint3"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint4"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint5"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint6"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint7"), NodePath("../World/Player/Camera/EnemySpawnRange/SpawnPoint8")]
 
@@ -60,13 +59,12 @@ color = Color(0.42603195, 0.5091743, 0.50921255, 1)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=2093606517]
 environment = SubResource("Environment_ckg3m")
 
-[node name="Player" parent="World" unique_id=796541961 node_paths=PackedStringArray("HealthBar", "Global") instance=ExtResource("2_1js7q")]
-position = Vector2(319, 180)
+[node name="Player" parent="World" unique_id=796541961 node_paths=PackedStringArray("HealthBar", "Global") instance=ExtResource("5_ckg3m")]
+position = Vector2(319, 181)
 HealthBar = NodePath("PlayerScreen/HUD/MarginContainer/VBoxContainer/HealthBar")
 Global = NodePath("../../Global")
 
 [node name="Camera" type="Camera2D" parent="World/Player" unique_id=2111621806]
-position = Vector2(-7.1525574e-06, 0)
 
 [node name="EnemySpawnRange" type="Node2D" parent="World/Player/Camera" unique_id=441243649]
 

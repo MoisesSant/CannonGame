@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba40a4woap4kf"]
 
-[ext_resource type="Script" uid="uid://b6um2prjlrvli" path="res://Player/Bullet.cs" id="1_a2mcb"]
+[ext_resource type="Script" uid="uid://b6um2prjlrvli" path="res://Player/Scripts/Bullet.cs" id="1_a2mcb"]
 [ext_resource type="Script" uid="uid://4a3qi54t0gux" path="res://Scripts/Components/HitboxComponent.cs" id="2_70ivg"]
 [ext_resource type="Texture2D" uid="uid://j7w5wionfj1h" path="res://Assets/Player/Bullet.png" id="3_isdvj"]
 

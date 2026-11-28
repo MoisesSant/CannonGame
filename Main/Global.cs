@@ -17,7 +17,7 @@ public partial class Global : Node
 	{
 		base._Ready();
 
-		GD.Print("LevelBar: ", LevelBar);
+		//GD.Print("LevelBar: ", LevelBar);
 		ExperienceRequired = GetRequiredXP();
 
 		if (LevelBar != null)

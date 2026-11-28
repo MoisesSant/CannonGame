@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://lhbptpeqyy7a"]
+
+[ext_resource type="Script" uid="uid://cxj3hmk1j8a03" path="res://Player/Scripts/Player.cs" id="1_bdobi"]
+[ext_resource type="Script" uid="uid://bbjgphxjvmje2" path="res://Player/Scripts/TankChassi.cs" id="1_dhydv"]
+[ext_resource type="Script" uid="uid://bkdabq85se3nw" path="res://Player/Scripts/TankTorre.cs" id="2_fl4df"]
+[ext_resource type="Script" uid="uid://chephqaclmj84" path="res://Scripts/Components/MovementComponent.cs" id="3_bdobi"]
+[ext_resource type="Script" uid="uid://dkce3x8am63ty" path="res://Scripts/Components/HealthComponent.cs" id="5_ky1gb"]
+[ext_resource type="PackedScene" uid="uid://dhr0kkai8lfhk" path="res://Player/Weapons/cannon.tscn" id="6_ky1gb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbvsp"]
+size = Vector2(50, 43)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_borfm"]
+radius = 25.019993
+
+[node name="Tank" type="CharacterBody2D" unique_id=1976279127 node_paths=PackedStringArray("Movement", "Health")]
+script = ExtResource("1_bdobi")
+Movement = NodePath("Movement")
+Health = NodePath("Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050139883]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_rbvsp")
+
+[node name="Chassi" type="Node2D" parent="." unique_id=154791503]
+script = ExtResource("1_dhydv")
+
+[node name="Torre" type="Node2D" parent="." unique_id=2019418960]
+y_sort_enabled = true
+script = ExtResource("2_fl4df")
+
+[node name="Movement" type="Node" parent="." unique_id=1900292447]
+script = ExtResource("3_bdobi")
+
+[node name="Health" type="Area2D" parent="." unique_id=1663309824]
+script = ExtResource("5_ky1gb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Health" unique_id=436535324]
+shape = SubResource("CircleShape2D_borfm")
+debug_color = Color(0.8115301, 0.41078547, 3.85046e-07, 0.41960785)
+
+[node name="Cannon" parent="." unique_id=1166233000 instance=ExtResource("6_ky1gb")]
+position = Vector2(42, 0)

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://snato7whehwe"]
+
+[node name="UpgradeManu" type="Control" unique_id=659773455]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1579594038]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Stacks" type="HBoxContainer" parent="Margin" unique_id=1682154653]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

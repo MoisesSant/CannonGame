@@ -1,9 +1,7 @@
 using Godot;
 
-
 public partial class Bullet : Area2D
 {
-
   [Export] public float Speed { get; set; } = 500.0f;
   [Export] public float LifeTime { get; set; } = 2.0f;
   [Export] private HitboxComponent Hitbox { get; set; }
@@ -20,6 +18,7 @@ public partial class Bullet : Area2D
       OneShot = true,
       Autostart = true
     };
+
     AddChild(_lifeTimer);
     _lifeTimer.Timeout += OnLifeTimerTimeout;
   }
