@@ -10,4 +10,4 @@ ShootPos = NodePath("ShootPos")
 CooldownTime = 0.5
 
 [node name="ShootPos" type="Marker2D" parent="." unique_id=1516167586]
-position = Vector2(0, -1)
+position = Vector2(0, -7)

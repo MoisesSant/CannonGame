@@ -9,15 +9,14 @@ public partial class Player : CharacterBody2D
     [Export] private AnimationPlayer Animation { get; set; }
     [Export] private ProgressBar HealthBar { get; set; }
     [Export] private Global Global;
+
+    [Export] private Sprite2D Chassi { get; set; }
+
     [Signal] public delegate void IsDeathEventHandler();
 
     private Vector2 PlayerDirection { get; set; }
-    private Vector2 MouseDirection => GetGlobalMousePosition();
-    private Vector2 MouseDistance => MouseDirection - GlobalPosition;
-
-    private double TargetDirection => MouseDistance.Angle() + Math.PI / 2;
-    private double RotationSpeed { get; set; } = 10.0f;
-    private bool PlayerRecieveDamage { get; set; } = false;
+    private float RotationSpeed { get; set; } = 10f;
+    private double TargetSide => PlayerDirection.Angle() + Math.PI / 2;
 
     public override void _Ready()
     {
@@ -48,18 +47,9 @@ public partial class Player : CharacterBody2D
           "Move_Up",
           "Move_Down"
         );
+        ChassiRotation(delta);
         Velocity = Movement.ApplyLinearMovement(PlayerDirection, this);
-        LookToMouse(delta);
-    }
 
-    private void LookToMouse(double delta)
-    {
-        if (MouseDirection == Vector2.Zero) { return; } // Evita erro caso o Mouse estiver encima do Player
-        Rotation = (float)Mathf.LerpAngle(
-          Rotation,
-          TargetDirection,
-          RotationSpeed * (float)delta
-        );
     }
 
     public override void _Process(double delta)
@@ -69,5 +59,15 @@ public partial class Player : CharacterBody2D
         {
             Animation.Play("Invencible");
         }
+    }
+
+    private void ChassiRotation(double delta) {
+        if (PlayerDirection == Vector2.Zero) return;
+        Chassi.Rotation = (float)Mathf.LerpAngle(
+            Chassi.Rotation,
+            TargetSide,
+            RotationSpeed * (float)delta
+        );
+
     }
 }

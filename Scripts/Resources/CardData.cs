@@ -23,6 +23,4 @@ public partial class CardData : Resource
 
     [Export(PropertyHint.Range, "1.0, 90.0, or_greater")]
     public float HealthIncrease { get; private set; }
-
-
 }
